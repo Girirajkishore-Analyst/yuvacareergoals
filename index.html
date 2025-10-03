@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuva Career</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ---------- Base ---------- */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Poppins', sans-serif;
+  background:#000000; /* FULL BLACK */
+  color:#fff;
+  -webkit-font-smoothing:antialiased;
+  scroll-behavior: smooth;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ---------- Canvas Background ---------- */
+#network-bg {
+  position: fixed;
+  top:0; left:0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background:#000000; /* FULL BLACK */
+}
+
+/* ---------- NAV ---------- */
+header { background: rgba(0,0,0,0.55); position: sticky; top:0; z-index:50; }
+nav { display:flex; justify-content:space-between; align-items:center; padding:14px 40px; flex-wrap:wrap; }
+.logo { color:#00bfff; font-weight:700; font-size:1.35rem; text-shadow:0 0 8px #00bfff; }
+nav ul { list-style:none; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+nav a { color:#fff; text-decoration:none; font-weight:600; transition:.25s; }
+nav a:hover { color:#00bfff; text-shadow:0 0 6px #00bfff; }
+
+/* ---------- HERO ---------- */
+.hero {
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:40px;
+  align-items:center;
+  padding:70px 40px;
+  max-width:1200px;
+  margin:0 auto;
+}
+.hero-left { text-align:left; padding-right:10px; }
+.hero-left h2 {
+  font-size:2.6rem;
+  margin-bottom:12px;
+}
+.hero-left h2 span.name {
+  color:#00bfff;
+  font-weight:bold;
+  text-shadow: 0 0 8px #00bfff, 0 0 18px #00bfff, 0 0 28px #00ffff;
+  animation: glowName 2.5s infinite alternate;
+}
+@keyframes glowName {
+  0% { text-shadow: 0 0 5px #00bfff, 0 0 15px #00bfff, 0 0 25px #00ffff; }
+  50% { text-shadow: 0 0 12px #00bfff, 0 0 25px #00bfff, 0 0 35px #00ffff; }
+  100% { text-shadow: 0 0 5px #00bfff, 0 0 15px #00bfff, 0 0 25px #00ffff; }
+}
+.hero-left h2 span.role {
+  color:#ffffff; 
+  font-weight:bold;
+  text-shadow: 0 0 6px #00ffff, 0 0 12px #00ffff;
+  animation: pulse 2.5s infinite alternate;
+}
+@keyframes pulse {
+  0% { text-shadow: 0 0 3px #00ffff, 0 0 6px #00ffff; }
+  50% { text-shadow: 0 0 8px #00ffff, 0 0 14px #00ffff; }
+  100% { text-shadow: 0 0 3px #00ffff, 0 0 6px #00ffff; }
+}
+.hero-desc { 
+  margin-bottom:18px; 
+  font-size:1.1rem; 
+  background: linear-gradient(90deg, #00ffff, #008080, #00bfff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: textGlow 3s infinite alternate;
+}
+@keyframes textGlow {
+  0% { text-shadow: 0 0 3px #00ffff, 0 0 6px #008080; }
+  50% { text-shadow: 0 0 8px #00ffff, 0 0 14px #00bfff; }
+  100% { text-shadow: 0 0 3px #00ffff, 0 0 6px #008080; }
+}
+.hero-cta { margin-bottom:14px; }
+.btn {
+  display:inline-block; padding:12px 22px; border-radius:28px; text-decoration:none; font-weight:700;
+  background:#00bfff; color:#000; margin-right:10px; box-shadow:0 6px 12px rgba(0,191,255,0.12);
+  transition: transform .22s, box-shadow .22s, background .22s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow:0 0 18px #00bfff, 0 0 30px #00ffff; background:#00ffff; color:#000; }
+.btn.alt { background:#00ffff; color:#000; box-shadow:0 6px 12px rgba(28,225,255,0.12); }
+
+/* ---------- Hero Contact ---------- */
+.hero-contact-mini { margin-top:10px; }
+.hero-contact-mini p { margin:8px 0; color:#f5f5f5; font-weight:600; }
+
+/* ---------- Profile Image ---------- */
+.hero-right { display:flex; justify-content:center; align-items:center; }
+.glow-wrap { position: relative; display: inline-block; }
+.glow-wrap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: conic-gradient(#00ffff, #008080, #00ffff);
+  transform: translate(-50%, -50%);
+  filter: blur(35px);
+  animation: bgGlow 8s linear infinite;
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+.profile-img {
+  position: relative;
+  z-index: 1;
+  width:260px; height:260px; border-radius:50%;
+  display:block; object-fit:cover;
+  background:transparent; border:none;
+  box-shadow:0 0 16px #00ffff,0 0 28px #008080;
+  transition: box-shadow 0.4s ease, transform 0.3s;
+  cursor:pointer;
+}
+.profile-img:hover { 
+  box-shadow:0 0 40px #00ffff,0 0 60px #008080; 
+  transform: scale(1.08);
+}
+
+/* ---------- Sections ---------- */
+section { padding:60px 24px; text-align:center; position: relative; z-index:1; }
+section h2 { color:#00ffff; font-size:2rem; text-shadow:0 0 6px #00ffff; margin-bottom:18px; font-weight:bold; }
+
+/* ---------- Skills ---------- */
+.skills-container { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+.skill { padding:14px 24px; border-radius:22px; font-weight:700; color:#fff; background: rgba(255,255,255,0.05); transition: transform 0.3s, box-shadow 0.3s; }
+.skill:hover { transform: scale(1.05); box-shadow:0 0 6px #00ffff,0 0 10px #008080; }
+.skill i { margin-right:10px; color:#00ffff; }
+
+/* ---------- Certificates ---------- */
+.certificates-container { display:flex; flex-wrap:wrap; gap:16px; justify-content:center; margin-top:24px; }
+.certificate-card {
+  background: rgba(255,255,255,0.05);
+  border: 2px solid #00ffff;
+  border-radius:12px;
+  width:180px;
+  padding:12px 10px;
+  text-align:center;
+  color:#fff;
+  font-weight:600;
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+}
+.certificate-card p { font-size:0.95rem; color:#00ffff; margin-bottom:8px; text-shadow:0 0 4px #00ffff; }
+.certificate-card:hover { transform: translateY(-3px); box-shadow:0 0 6px #00ffff,0 0 12px #008080; border-color:#008080; }
+.cert-icons { display:flex; justify-content:center; gap:12px; }
+.cert-icons a { color:#00ffff; font-size:1rem; transition: transform 0.3s, color 0.3s, text-shadow 0.3s; }
+.cert-icons a:hover { color:#008080; transform: scale(1.1); text-shadow:0 0 4px #008080; }
+
+/* ---------- Projects ---------- */
+.projects-container { display:flex; gap:18px; justify-content:center; flex-wrap:wrap; }
+.project-card { width:250px; padding:18px; border-radius:14px; background:rgba(255,255,255,0.05); box-shadow:0 6px 12px rgba(0,0,0,0.6); transition: transform .2s, box-shadow .2s; font-weight:bold; }
+.project-card:hover { transform: translateY(-4px); box-shadow:0 0 12px #00ffff,0 0 20px #008080; }
+
+/* ---------- Contact ---------- */
+#contact p { margin:8px 0; font-size:1.05rem; color:#f5f5f5; }
+.glowing-icon { transition:0.3s; }
+.glowing-icon:hover { text-shadow:0 0 6px #00ffff,0 0 12px #008080; color:#fff; transform:scale(1.15); }
+.social-links { margin-top:12px; }
+.social-links a { margin:0 10px; font-size:1.4rem; color:#00ffff; transition:.3s; }
+.social-links a:hover { text-shadow:0 0 6px #00ffff,0 0 12px #008080; transform:scale(1.2); color:#fff; }
+
+/* ---------- Footer ---------- */
+footer { text-align:center; padding:18px; color:#aaa; background:rgba(0,0,0,0.4); margin-top:30px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero{ grid-template-columns:1fr; gap:28px; padding:48px 20px; text-align:center;}
+  .hero-left{ order:2; text-align:center; }
+  .hero-right{ order:1; }
+  .profile-img{ width:200px; height:200px; }
+  .skills-container, .certificates-container, .projects-container { justify-content:center; }
+}
+@media (max-width:600px){
+  nav ul { flex-direction: column; gap:12px; }
+  .certificate-card, .project-card { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="network-bg"></canvas>
+
+<header>
+  <nav>
+    <h1 class="logo">YUVABHARATHI B</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-left">
+    <h2>Hi, I’m <span class="name">YUVABHARATHI</span></h2>
+    <h2>And <span class="role">Data Science Student</span></h2>
+    <p class="hero-desc">Exploring the World of AI & Data to Solve Real-World Problems</p>
+    <div class="hero-cta">
+      <a href="file:///C:/Users/hp/Documents/YUVAAA.pdf" download class="btn">📄 Download CV</a>
+      <a href="#contact" class="btn alt">✉️ Contact</a>
+    </div>
+    <div class="hero-contact-mini">
+      <p><i class="fas fa-envelope"></i> yuvab1012@gmail.com</p>
+      <p><i class="fas fa-phone"></i> +91 9876543210</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="glow-wrap">
+      <img src="images/profile.jpg" alt="Profile" class="profile-img">
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p style="font-size:1.1rem;">
+    I am a B.Tech student specializing in Artificial Intelligence and Data Science, with a passion for exploring the world of data. I enjoy analyzing complex datasets and transforming them into actionable insights using machine learning, data analytics, and visualization techniques.
+Driven by curiosity and creativity, I am constantly learning new tools and approaches to solve real-world problems. I am enthusiastic about AI-driven solutions that can make a meaningful impact on organizations and society.
+With strong skills in software development and analytics, I aim to combine technical expertise with innovative thinking. My goal is to contribute to projects that challenge me and help me grow as an AI and data professional.
+  </p>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-container">
+    <div class="skill"><i class="fab fa-python"></i> Python</div>
+    <div class="skill"><i class="fas fa-database"></i> SQL</div>
+    <div class="skill"><i class="fas fa-file-excel"></i> Excel</div>
+    <div class="skill"><i class="fas fa-chart-line"></i> Power BI</div>
+    <div class="skill"><i class="fas fa-chart-pie"></i> Tableau</div>
+    <div class="skill"><i class="fas fa-chart-pie"></i> Seaborn</div>
+    <div class="skill"><i class="fas fa-chart-pie"></i> Matplotlib</div>
+  </div>
+</section>
+
+<section id="certificates">
+  <h2>Certificates</h2>
+  <div class="certificates-container">
+    <div class="certificate-card">
+      <p>Introduction to TensorFlow for AI & ML</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/1.pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/1.pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Natural Language Processing with TensorFlow</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/3.pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/3.pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Software Engineering Simulation</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/accenture%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/accenture%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>CUDA Advanced Libraries</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/adv%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/adv%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Microsoft AI Learning Challenge</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/AI%20learn%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/AI%20learn%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Applied AI Learning Challenge</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/applied%20ai%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/applied%20ai%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Build & Train RNNs</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/certif%20nn%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/certif%20nn%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>GPU Programming Specialization</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/gpu%20certificate%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/gpu%20certificate%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Project Management</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/Yuvabharathi%20B%20(1).pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/Yuvabharathi%20B%20(1).pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+    <div class="certificate-card">
+      <p>Data Analytics Job Simulation</p>
+      <div class="cert-icons">
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/Deloitte%20internship.pdf" target="_blank"><i class="fas fa-eye"></i></a>
+        <a href="file:///C:/Users/hp/Desktop/css/New%20folder/Deloitte%20internship.pdf" download><i class="fas fa-download"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects-container">
+    <div class="project-card">
+      <h3>Youtube Channel Analytics</h3>
+      <p>Analyze most viewed videos, average likes/comments, monthly growth.</p>
+    </div>
+    <div class="project-card">
+      <h3>Real-Time Weather Prediction System</h3>
+      <p>Developed a real-time weather prediction application using Python and REST APIs.</p>
+    </div>
+    <div class="project-card">
+      <h3>Weather Dashboard</h3>
+      <p>Built a real-time weather dashboard using REST API integration to fetch and visualize live weather data.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p><i class="fas fa-envelope glowing-icon"></i> yuvab1012@gmail.com</p>
+  <p><i class="fas fa-phone glowing-icon"></i> +91 9876543210</p>
+  <div class="social-links">
+    <a href="https://github.com/yuvabharathib" target="_blank"><i class="fab fa-github glowing-icon"></i></a>
+    <a href="https://www.linkedin.com/in/yuvabharathib" target="_blank"><i class="fab fa-linkedin glowing-icon"></i></a>
+    <a href="https://www.instagram.com/_yuva._.7" target="_blank"><i class="fab fa-instagram glowing-icon"></i></a>
+  </div>
+</section>
+
+<footer>
+  <p>Yuvabharathi B</p>
+  <p>Turning Data into Knowledge | Passionate About AI Solutions</p>
+</footer>
+
+<script>
+// Canvas setup
+const canvas=document.getElementById('network-bg');
+const ctx=canvas.getContext('2d');
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+let mouse={x:null,y:null};
+window.addEventListener('mousemove', e=>{ mouse.x=e.x; mouse.y=e.y; });
+window.addEventListener('resize', ()=>{canvas.width=window.innerWidth; canvas.height=window.innerHeight;});
+
+// Stock wave line
+let points=[], spacing=30;
+for(let x=0;x<canvas.width;x+=spacing){ points.push({x,y:canvas.height/2+Math.random()*60-30}); }
+
+// Network particles
+let particles=[]; for(let i=0;i<50;i++){ particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:Math.random()*1-0.5,vy:Math.random()*1-0.5}); }
+
+// Ticker
+let tickerX=canvas.width;
+let stockSymbols=["AAPL","TSLA","MSFT","GOOG","AMZN","META","BTC","ETH","NIFTY","INFY"];
+
+// Falling numbers
+let fallingNumbers=[]; for(let i=0;i<80;i++){ fallingNumbers.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,value:(Math.random()*5000).toFixed(2),up:Math.random()>0.5}); }
+
+function animate(){
+  ctx.fillStyle="rgba(0,0,0,1)";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  // Stock wave line
+  ctx.beginPath();
+  ctx.moveTo(points[0].x, points[0].y);
+  for(let i=1;i<points.length;i++){
+    points[i].y += Math.sin(Date.now()/700+i)*0.3;
+    if(mouse.x){ let d=Math.abs(points[i].x-mouse.x); if(d<180) points[i].y+=(mouse.y-points[i].y)/90; }
+    ctx.lineTo(points[i].x, points[i].y);
+  }
+  ctx.strokeStyle="#00ffff"; ctx.shadowBlur=18; ctx.shadowColor="#00ffff"; ctx.lineWidth=2; ctx.stroke();
+  points.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fillStyle="#00ffff"; ctx.fill(); });
+
+  // Network particles
+  particles.forEach((p,i)=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width) p.vx*=-1;
+    if(p.y<0||p.y>canvas.height) p.vy*=-1;
+    ctx.beginPath(); ctx.arc(p.x,p.y,2,0,Math.PI*2); ctx.fillStyle="#00ffaa"; ctx.fill();
+    for(let j=i+1;j<particles.length;j++){
+      let q=particles[j], dx=p.x-q.x, dy=p.y-q.y, dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){ ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.strokeStyle="rgba(0,255,255,0.2)"; ctx.lineWidth=1; ctx.stroke(); }
+    }
+  });
+
+  // Ticker
+  tickerX-=2;
+  ctx.font="14px Poppins"; ctx.fillStyle="#00ffea"; ctx.shadowBlur=10; ctx.shadowColor="#00ffff";
+  let text=stockSymbols.map(s=>`${s} ${(Math.random()*5000).toFixed(2)}`).join("   |   ");
+  ctx.fillText(text,tickerX,40);
+  if(tickerX<-ctx.measureText(text).width) tickerX=canvas.width;
+
+  // Falling numbers
+  ctx.font="12px Poppins";
+  fallingNumbers.forEach(n=>{
+    ctx.fillStyle=n.up?"#00ff00":"#ff0040";
+    ctx.shadowBlur=8; ctx.shadowColor=n.up?"#00ff00":"#ff0040";
+    ctx.fillText(n.value,n.x,n.y);
+    n.y+=n.up?-0.6:0.6;
+    if(n.y<0) n.y=canvas.height;
+    if(n.y>canvas.height) n.y=0;
+  });
+
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
